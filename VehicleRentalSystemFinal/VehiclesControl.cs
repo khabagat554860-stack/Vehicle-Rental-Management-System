@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace VehicleRentalSystemFinal
 {
-    public partial class Form1 : Form
+    public partial class VehiclesControl : Form
     {
-        public Form1()
+        public VehiclesControl()
         {
             InitializeComponent();
         }
