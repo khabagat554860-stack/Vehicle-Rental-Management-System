@@ -1,8 +1,12 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using VehicleRentalSystemFinal.Data;
+using VehicleRentalSystemFinal.Models;
+using VehicleRentalSystemFinal.Services;
 
 namespace VehicleRentalSystemFinal
 {
@@ -16,6 +20,31 @@ namespace VehicleRentalSystemFinal
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            // CREATE DEFAULT ADMIN ACCOUNT
+            var loginService = new LoginService();
+
+            using (var db = new ApplicationDbContext())
+            {
+                string email = "eren@gmail.com";
+
+                bool exists = db.Admins.Any(a => a.Email == email);
+
+                if (!exists)
+                {
+                    Admin admin = new Admin
+                    {
+                        Username = "Eren Yeager",
+                        Email = email,
+                        Password = loginService.HashPassword("Eren123!")
+                    };
+
+                    db.Admins.Add(admin);
+                    db.SaveChanges();
+                }
+            }
+
+            // OPEN LOGIN FORM
             Application.Run(new LoginForm());
         }
     }
