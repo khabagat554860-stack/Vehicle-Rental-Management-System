@@ -47,6 +47,9 @@ namespace VehicleRentalSystemFinal
             dgvCustomers.DataSource = null;
             dgvCustomers.DataSource = customerService.GetAllCustomers();
 
+            dgvCustomers.Columns["CustomerId"].Visible = false;
+            dgvCustomers.Columns["CustomerCode"].HeaderText = "Customer ID";
+
             if (dgvCustomers.Columns["Email"] != null)
                 dgvCustomers.Columns["Email"].Visible = false;
 
@@ -55,11 +58,9 @@ namespace VehicleRentalSystemFinal
 
             dgvCustomers.ReadOnly = true;
             dgvCustomers.AllowUserToAddRows = false;
-            dgvCustomers.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
+            dgvCustomers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCustomers.MultiSelect = false;
-            dgvCustomers.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCustomers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
         // ADD CUSTOMER

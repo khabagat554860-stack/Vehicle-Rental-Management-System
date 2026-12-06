@@ -9,6 +9,7 @@ namespace VehicleRentalSystemFinal.Models
     public class Vehicle
     {
         public int VehicleId { get; set; }
+        public string VehicleCode { get; set; } // VC01
         public string Brand { get; set; }
         public string Model { get; set; }
         public string PlateNumber { get; set; }

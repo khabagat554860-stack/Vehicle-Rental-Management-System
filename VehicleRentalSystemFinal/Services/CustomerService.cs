@@ -14,6 +14,8 @@ namespace VehicleRentalSystemFinal.Services
         {
             using (var db = new ApplicationDbContext())
             {
+                customer.CustomerCode = GenerateCustomerCode(db);
+
                 db.Customers.Add(customer);
                 db.SaveChanges();
             }
@@ -104,6 +106,19 @@ namespace VehicleRentalSystemFinal.Services
                 db.Customers.Remove(customer);
                 db.SaveChanges();
             }
+        }
+
+        private string GenerateCustomerCode(ApplicationDbContext db)
+        {
+            var lastCustomer = db.Customers
+                .OrderByDescending(c => c.CustomerId)
+                .FirstOrDefault();
+
+            int nextNumber = lastCustomer == null
+                ? 1
+                : lastCustomer.CustomerId + 1;
+
+            return "CT" + nextNumber.ToString("D2");
         }
     }
 }

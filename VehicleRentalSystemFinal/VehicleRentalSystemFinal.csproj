@@ -193,6 +193,10 @@
     <Compile Include="Migrations\202612050152464_RenameAdminFullNameToUsername.Designer.cs">
       <DependentUpon>202612050152464_RenameAdminFullNameToUsername.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612061021058_AddCustomCodesToAllModels.cs" />
+    <Compile Include="Migrations\202612061021058_AddCustomCodesToAllModels.Designer.cs">
+      <DependentUpon>202612061021058_AddCustomCodesToAllModels.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Admin.cs" />
     <Compile Include="Models\Customer.cs" />
@@ -245,6 +249,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202612050152464_RenameAdminFullNameToUsername.resx">
       <DependentUpon>202612050152464_RenameAdminFullNameToUsername.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612061021058_AddCustomCodesToAllModels.resx">
+      <DependentUpon>202612061021058_AddCustomCodesToAllModels.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

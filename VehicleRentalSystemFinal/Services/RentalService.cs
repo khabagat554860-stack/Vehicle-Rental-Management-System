@@ -12,12 +12,22 @@ namespace VehicleRentalSystemFinal.Services
         // QUEUE - Pending Rental Requests
         private static Queue<Rental> pendingRentals =
             new Queue<Rental>();
-
         // CREATE
         public void AddRental(Rental rental)
         {
             using (var db = new ApplicationDbContext())
             {
+                // Generate Rental Code
+                var lastRental = db.Rentals
+                    .OrderByDescending(r => r.RentalId)
+                    .FirstOrDefault();
+
+                int nextNumber = lastRental == null
+                    ? 1
+                    : lastRental.RentalId + 1;
+
+                rental.RentalCode = "RT" + nextNumber.ToString("D2");
+
                 db.Rentals.Add(rental);
                 db.SaveChanges();
             }
@@ -112,6 +122,19 @@ namespace VehicleRentalSystemFinal.Services
                 db.Rentals.Remove(rental);
                 db.SaveChanges();
             }
+        }
+
+        private string GenerateRentalCode(ApplicationDbContext db)
+        {
+            var lastRental = db.Rentals
+                .OrderByDescending(r => r.RentalId)
+                .FirstOrDefault();
+
+            int nextNumber = lastRental == null
+                ? 1
+                : lastRental.RentalId + 1;
+
+            return "RT" + nextNumber.ToString("D2");
         }
     }
 }

@@ -14,6 +14,8 @@ namespace VehicleRentalSystemFinal.Services
         {
             using (var db = new ApplicationDbContext())
             {
+                vehicle.VehicleCode = GenerateVehicleCode(db);
+
                 db.Vehicles.Add(vehicle);
                 db.SaveChanges();
             }
@@ -173,6 +175,19 @@ namespace VehicleRentalSystemFinal.Services
             vehicles[high] = swap;
 
             return i + 1;
+        }
+
+        private string GenerateVehicleCode(ApplicationDbContext db)
+        {
+            var lastVehicle = db.Vehicles
+                .OrderByDescending(v => v.VehicleId)
+                .FirstOrDefault();
+
+            int nextNumber = lastVehicle == null
+                ? 1
+                : lastVehicle.VehicleId + 1;
+
+            return "VC" + nextNumber.ToString("D2");
         }
     }
 }
