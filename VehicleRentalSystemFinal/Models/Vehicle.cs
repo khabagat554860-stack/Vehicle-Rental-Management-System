@@ -15,5 +15,14 @@ namespace VehicleRentalSystemFinal.Models
         public string PlateNumber { get; set; }
         public decimal DailyRate { get; set; }
         public string Status { get; set; }
+
+        // DISPLAY INFORMATION IN COMBOBOX
+        public string DisplayInfo
+        {
+            get
+            {
+                return $"{VehicleCode} - {Brand} {Model} (₱{DailyRate:N2}/day)";
+            }
+        }
     }
 }

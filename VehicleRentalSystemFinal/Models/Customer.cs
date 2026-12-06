@@ -17,5 +17,12 @@ namespace VehicleRentalSystemFinal.Models
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public string DriverLicense { get; set; }
+        public string DisplayInfo
+        {
+            get
+            {
+                return $"{CustomerCode} - {FullName}";
+            }
+        }
     }
 }

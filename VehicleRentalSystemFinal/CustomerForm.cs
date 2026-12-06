@@ -48,6 +48,7 @@ namespace VehicleRentalSystemFinal
             dgvCustomers.DataSource = customerService.GetAllCustomers();
 
             dgvCustomers.Columns["CustomerId"].Visible = false;
+            dgvCustomers.Columns["DisplayInfo"].Visible = false;
             dgvCustomers.Columns["CustomerCode"].HeaderText = "Customer ID";
 
             if (dgvCustomers.Columns["Email"] != null)

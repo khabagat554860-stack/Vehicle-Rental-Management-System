@@ -33,6 +33,7 @@ namespace VehicleRentalSystemFinal
             dgvVehicles.DataSource = vehicleService.GetAllVehicles();
 
             dgvVehicles.Columns["VehicleId"].Visible = false;
+            dgvVehicles.Columns["DisplayInfo"].Visible = false;
             dgvVehicles.Columns["VehicleCode"].HeaderText = "Vehicle ID";
 
             dgvVehicles.Columns["Model"].Visible = false;
