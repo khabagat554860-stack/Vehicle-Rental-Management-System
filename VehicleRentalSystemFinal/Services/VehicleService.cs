@@ -43,10 +43,15 @@ namespace VehicleRentalSystemFinal.Services
         {
             var vehicles = GetAllVehicles();
 
+            if (string.IsNullOrWhiteSpace(keyword))
+                return vehicles;
+
             return vehicles.Where(v =>
-                v.Brand.IndexOf(
-                    keyword,
-                    StringComparison.OrdinalIgnoreCase) >= 0
+                (v.Brand != null &&
+                 v.Brand.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
+                ||
+                (v.PlateNumber != null &&
+                 v.PlateNumber.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
             ).ToList();
         }
 
@@ -89,8 +94,7 @@ namespace VehicleRentalSystemFinal.Services
             }
         }
 
-        // Search - Binary Search Algorithm
-
+        // SEARCH - Binary Search Algorithm
         public Vehicle BinarySearchVehicle(int vehicleId)
         {
             var vehicles = GetAllVehicles()
@@ -116,5 +120,59 @@ namespace VehicleRentalSystemFinal.Services
             return null;
         }
 
+        // SORT - Quick Sort Algorithm (DSA)
+        public List<Vehicle> QuickSortVehiclesByName()
+        {
+            var vehicles = GetAllVehicles();
+
+            QuickSort(vehicles, 0, vehicles.Count - 1);
+
+            return vehicles;
+        }
+
+        // Quick Sort Recursive Method
+        private void QuickSort(List<Vehicle> vehicles, int low, int high)
+        {
+            if (low < high)
+            {
+                int pivotIndex = Partition(vehicles, low, high);
+
+                QuickSort(vehicles, low, pivotIndex - 1);
+                QuickSort(vehicles, pivotIndex + 1, high);
+            }
+        }
+
+        // Partition Method
+        private int Partition(List<Vehicle> vehicles, int low, int high)
+        {
+            string pivot = vehicles[high].Brand ?? "";
+
+            int i = low - 1;
+
+            for (int j = low; j < high; j++)
+            {
+                string currentBrand = vehicles[j].Brand ?? "";
+
+                if (string.Compare(
+                    currentBrand,
+                    pivot,
+                    StringComparison.OrdinalIgnoreCase) <= 0)
+                {
+                    i++;
+
+                    // Swap
+                    Vehicle temp = vehicles[i];
+                    vehicles[i] = vehicles[j];
+                    vehicles[j] = temp;
+                }
+            }
+
+            // Place pivot in correct position
+            Vehicle swap = vehicles[i + 1];
+            vehicles[i + 1] = vehicles[high];
+            vehicles[high] = swap;
+
+            return i + 1;
+        }
     }
 }
