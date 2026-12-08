@@ -16,5 +16,10 @@ namespace VehicleRentalSystemFinal
         {
             InitializeComponent();
         }
+
+        private void lblDsaLogsTitle_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
