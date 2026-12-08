@@ -9,6 +9,7 @@ namespace VehicleRentalSystemFinal.Models
     public class Rental
     {
         public int RentalId { get; set; }
+        public string RentalCode { get; set; }
         public int CustomerId { get; set; }
         public int VehicleId { get; set; }
         public DateTime RentalDate { get; set; }

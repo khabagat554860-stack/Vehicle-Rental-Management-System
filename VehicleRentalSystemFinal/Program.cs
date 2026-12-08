@@ -45,7 +45,7 @@ namespace VehicleRentalSystemFinal
             }
 
             // OPEN LOGIN FORM
-            Application.Run(new LoginForm());
+            Application.Run(new RentalControl());
         }
     }
 }

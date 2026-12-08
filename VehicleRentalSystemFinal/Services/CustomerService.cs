@@ -14,6 +14,8 @@ namespace VehicleRentalSystemFinal.Services
         {
             using (var db = new ApplicationDbContext())
             {
+                customer.CustomerCode = GenerateCustomerCode(db);
+
                 db.Customers.Add(customer);
                 db.SaveChanges();
             }
@@ -47,23 +49,16 @@ namespace VehicleRentalSystemFinal.Services
         public List<Customer> SearchCustomer(string keyword)
         {
             var customers = GetAllCustomers();
+            keyword = keyword ?? "";
 
             return customers.Where(c =>
-                c.FullName.IndexOf(
-                    keyword ?? "",
-                    StringComparison.OrdinalIgnoreCase) >= 0
-                ||
-                c.Email.IndexOf(
-                    keyword ?? "",
-                    StringComparison.OrdinalIgnoreCase) >= 0
-                ||
-                c.PhoneNumber.IndexOf(
-                    keyword ?? "",
-                    StringComparison.OrdinalIgnoreCase) >= 0
+                (c.FullName ?? "").IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                (c.PhoneNumber ?? "").IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                (c.Address ?? "").IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0
             ).ToList();
         }
 
-        // SORT - Alphabetical Order
+        // SORT - A-Z
         public List<Customer> SortCustomersByName()
         {
             return GetAllCustomers()
@@ -71,6 +66,15 @@ namespace VehicleRentalSystemFinal.Services
                 .ToList();
         }
 
+        // SORT - Z-A
+        public List<Customer> SortCustomersByNameDescending()
+        {
+            return GetAllCustomers()
+                .OrderByDescending(c => c.FullName)
+                .ToList();
+        }
+
+        // UPDATE
         // UPDATE
         public void UpdateCustomer(Customer customer)
         {
@@ -81,7 +85,9 @@ namespace VehicleRentalSystemFinal.Services
                 if (existing == null)
                     throw new Exception("Customer not found.");
 
-                db.Entry(existing).CurrentValues.SetValues(customer);
+                existing.FullName = customer.FullName;
+                existing.PhoneNumber = customer.PhoneNumber;
+                existing.Address = customer.Address;
 
                 db.SaveChanges();
             }
@@ -100,6 +106,19 @@ namespace VehicleRentalSystemFinal.Services
                 db.Customers.Remove(customer);
                 db.SaveChanges();
             }
+        }
+
+        private string GenerateCustomerCode(ApplicationDbContext db)
+        {
+            var lastCustomer = db.Customers
+                .OrderByDescending(c => c.CustomerId)
+                .FirstOrDefault();
+
+            int nextNumber = lastCustomer == null
+                ? 1
+                : lastCustomer.CustomerId + 1;
+
+            return "CT" + nextNumber.ToString("D2");
         }
     }
 }
