@@ -250,6 +250,9 @@
             // 
             // dgvRentals
             // 
+            this.dgvRentals.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvRentals.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRentals.Location = new System.Drawing.Point(3, 59);
             this.dgvRentals.Name = "dgvRentals";
@@ -291,6 +294,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "RentalControl";
             this.Text = "RentalControl";
+            this.Load += new System.EventHandler(this.RentalControl_Load);
             this.pnlNewRental.ResumeLayout(false);
             this.pnlNewRental.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDays)).EndInit();

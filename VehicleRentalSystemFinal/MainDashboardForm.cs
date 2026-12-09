@@ -11,34 +11,163 @@ namespace VehicleRentalSystemFinal
     public partial class MainDashboardForm : Form
     {
         private RentalService rentalService = new RentalService();
+        private Form activeForm = null;
 
         public MainDashboardForm()
         {
             InitializeComponent();
+            panelDashboard.Parent = panelContent;
+            panelDashboard.Dock = DockStyle.Fill;
+            panelDashboard.Visible = true;
+            panelDashboard.BringToFront();
+
+            // NAVIGATION EVENTS
+            btnDashboard.Click += btnDashboard_Click;
+            btnVehicles.Click += btnVehicles_Click;
+            btnCustomers.Click += btnCustomers_Click;
+            btnRentals.Click += btnRentals_Click;
+            btnSettings.Click += btnSettings_Click;
+            btnExit.Click += btnExit_Click;
+
             this.Load += MainDashboardForm_Load;
         }
 
-        // LOAD DASHBOARD
+        // FORM LOAD
         private void MainDashboardForm_Load(object sender, EventArgs e)
         {
+            ShowDashboard();
+        }
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+
+        // OPEN CHILD FORM
+
+        private void OpenChildForm(Form childForm)
+        {
+            // Close previous page
+            if (activeForm != null)
+            {
+                panelContent.Controls.Remove(activeForm);
+                activeForm.Close();
+                activeForm.Dispose();
+                activeForm = null;
+            }
+
+            // Hide dashboard
+            panelDashboard.Visible = false;
+
+            // Configure content panel
+            panelContent.AutoScroll = true;
+
+            // Preserve the original Designer dimensions
+            Size originalSize = childForm.Size;
+
+            // Configure child form
+            activeForm = childForm;
+
+            childForm.TopLevel = false;
+            childForm.FormBorderStyle = FormBorderStyle.None;
+            childForm.StartPosition = FormStartPosition.Manual;
+
+            // IMPORTANT: Do not use Dock = Fill
+            childForm.Dock = DockStyle.None;
+
+            childForm.Location = new Point(0, 0);
+            childForm.Size = originalSize;
+
+            // Display page
+            panelContent.Controls.Add(childForm);
+
+            childForm.Show();
+            childForm.BringToFront();
+        }
+
+        // SHOW DASHBOARD
+        private void ShowDashboard()
+        {
+            if (activeForm != null)
+            {
+                panelContent.Controls.Remove(activeForm);
+                activeForm.Close();
+                activeForm.Dispose();
+                activeForm = null;
+            }
+
+            panelDashboard.Visible = true;
+            panelDashboard.BringToFront();
+
             LoadDashboardStatistics();
             LoadVehicleAvailability();
             LoadRecentRentals();
         }
 
+        // DASHBOARD BUTTON
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            ShowDashboard();
+        }
+
+        // VEHICLES BUTTON
+        private void btnVehicles_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new VehiclesControl());
+        }
+
+        // CUSTOMERS BUTTON
+        private void btnCustomers_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new CustomerForm());
+        }
+
+        // RENTALS BUTTON
+        private void btnRentals_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new RentalControl());
+        }
+
+        // SETTINGS BUTTON
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new SettingsControl());
+        }
+
+        // EXIT BUTTON
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to exit?",
+                "Confirm Exit",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
+
+        // ==========================================
         // DASHBOARD STATISTICS
+        // ==========================================
+
         private void LoadDashboardStatistics()
         {
             try
             {
                 using (var db = new ApplicationDbContext())
                 {
+                    // TOTAL VEHICLES
                     lblTotalVehicles.Text =
                         db.Vehicles.Count().ToString();
 
+                    // ACTIVE RENTALS
                     lblActiveRentals.Text =
                         db.Rentals.Count(r => r.Status == "Active").ToString();
 
+                    // TOTAL REVENUE
                     decimal revenue = db.Rentals
                         .Select(r => r.TotalAmount)
                         .ToList()
@@ -49,11 +178,16 @@ namespace VehicleRentalSystemFinal
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Dashboard Statistics Error: " + ex.Message);
+                MessageBox.Show(
+                    "Dashboard Statistics Error: " + ex.Message
+                );
             }
         }
 
+        // ==========================================
         // VEHICLE AVAILABILITY
+        // ==========================================
+
         private void LoadVehicleAvailability()
         {
             try
@@ -91,11 +225,16 @@ namespace VehicleRentalSystemFinal
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Vehicle Availability Error: " + ex.Message);
+                MessageBox.Show(
+                    "Vehicle Availability Error: " + ex.Message
+                );
             }
         }
 
+        // ==========================================
         // RECENT RENTALS
+        // ==========================================
+
         private void LoadRecentRentals()
         {
             try
@@ -137,14 +276,18 @@ namespace VehicleRentalSystemFinal
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Recent Rentals Error: " + ex.Message);
+                MessageBox.Show(
+                    "Recent Rentals Error: " + ex.Message
+                );
             }
         }
 
-        // DATAGRIDVIEW DESIGN
+        // ==========================================
+        // DATAGRIDVIEW STYLING
+        // ==========================================
+
         private void StyleDataGridView(DataGridView dgv)
         {
-            // GENERAL SETTINGS
             dgv.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
@@ -158,25 +301,21 @@ namespace VehicleRentalSystemFinal
 
             dgv.MultiSelect = false;
 
-            // NORMAL CELL COLORS
             dgv.DefaultCellStyle.BackColor = Color.White;
             dgv.DefaultCellStyle.ForeColor = Color.Black;
 
-            // SELECTED CELL COLORS
             dgv.DefaultCellStyle.SelectionBackColor =
                 Color.LightSteelBlue;
 
             dgv.DefaultCellStyle.SelectionForeColor =
                 Color.Black;
 
-            // ALTERNATING ROW COLORS
             dgv.AlternatingRowsDefaultCellStyle.BackColor =
                 Color.WhiteSmoke;
 
             dgv.AlternatingRowsDefaultCellStyle.ForeColor =
                 Color.Black;
 
-            // HEADER DESIGN
             dgv.ColumnHeadersDefaultCellStyle.BackColor =
                 Color.White;
 
@@ -188,17 +327,16 @@ namespace VehicleRentalSystemFinal
 
             dgv.EnableHeadersVisualStyles = false;
 
-            // ROW DESIGN
             dgv.DefaultCellStyle.Font =
                 new Font("Segoe UI", 10, FontStyle.Regular);
 
             dgv.RowTemplate.Height = 30;
 
-            // CLEAR SELECTION
             dgv.ClearSelection();
             dgv.CurrentCell = null;
         }
 
+        // EXISTING EVENT
         private void lblDsaLogsTitle_Click(object sender, EventArgs e)
         {
 

@@ -244,5 +244,10 @@ namespace VehicleRentalSystemFinal
                     MessageBoxIcon.Error);
             }
         }
+
+        private void RentalControl_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
