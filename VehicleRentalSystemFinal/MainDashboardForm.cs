@@ -118,7 +118,7 @@ namespace VehicleRentalSystemFinal
         // CUSTOMERS BUTTON
         private void btnCustomers_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new CustomerForm());
+            OpenChildForm(new CustomerControl());
         }
 
         // RENTALS BUTTON
