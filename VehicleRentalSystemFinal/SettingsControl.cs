@@ -16,5 +16,10 @@ namespace VehicleRentalSystemFinal
         {
             InitializeComponent();
         }
+
+        private void SettingsControl_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

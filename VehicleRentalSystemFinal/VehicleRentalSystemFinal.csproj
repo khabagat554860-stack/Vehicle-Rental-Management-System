@@ -218,23 +218,42 @@
     <Compile Include="RentalControl.Designer.cs">
       <DependentUpon>RentalControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="RentalControl3.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="RentalControl3.Designer.cs">
+      <DependentUpon>RentalControl3.cs</DependentUpon>
+    </Compile>
     <Compile Include="ReportsControl.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ReportsControl.Designer.cs">
       <DependentUpon>ReportsControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ResponsiveLayoutHelper.cs" />
     <Compile Include="Services\AdminService.cs" />
     <Compile Include="Services\CustomerService.cs" />
     <Compile Include="Services\LoginService.cs" />
     <Compile Include="Services\PaymentService.cs" />
     <Compile Include="Services\RentalService.cs" />
     <Compile Include="Services\VehicleService.cs" />
+    <Compile Include="SettingControl3.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SettingControl3.Designer.cs">
+      <DependentUpon>SettingControl3.cs</DependentUpon>
+    </Compile>
     <Compile Include="SettingsControl.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SettingsControl.Designer.cs">
       <DependentUpon>SettingsControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="VehicleControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="VehicleControl.Designer.cs">
+      <DependentUpon>VehicleControl.cs</DependentUpon>
     </Compile>
     <Compile Include="VehiclesControl.cs">
       <SubType>Form</SubType>
@@ -275,11 +294,20 @@
     <EmbeddedResource Include="RentalControl.resx">
       <DependentUpon>RentalControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="RentalControl3.resx">
+      <DependentUpon>RentalControl3.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportsControl.resx">
       <DependentUpon>ReportsControl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SettingControl3.resx">
+      <DependentUpon>SettingControl3.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SettingsControl.resx">
       <DependentUpon>SettingsControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VehicleControl.resx">
+      <DependentUpon>VehicleControl.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="VehiclesControl.resx">
       <DependentUpon>VehiclesControl.cs</DependentUpon>

@@ -11,12 +11,17 @@ namespace VehicleRentalSystemFinal
     public partial class MainDashboardForm : Form
     {
         private RentalService rentalService = new RentalService();
-        private Form activeForm = null;
+
+        // Track the currently displayed UserControl
+        private UserControl activeControl = null;
 
         public MainDashboardForm()
         {
             InitializeComponent();
-            panelDashboard.Parent = panelContent;
+            this.MinimumSize = new Size(950, 620);
+
+            // Keep dashboard inside the main content panel
+            panelDashboard.Parent = mainPanel;
             panelDashboard.Dock = DockStyle.Fill;
             panelDashboard.Visible = true;
             panelDashboard.BringToFront();
@@ -32,7 +37,10 @@ namespace VehicleRentalSystemFinal
             this.Load += MainDashboardForm_Load;
         }
 
+        // ==========================================
         // FORM LOAD
+        // ==========================================
+
         private void MainDashboardForm_Load(object sender, EventArgs e)
         {
             ShowDashboard();
@@ -42,98 +50,141 @@ namespace VehicleRentalSystemFinal
         // NAVIGATION
         // ==========================================
 
-        // OPEN CHILD FORM
-
-        private void OpenChildForm(Form childForm)
+        // LOAD USERCONTROL
+        private void LoadControl(UserControl control)
         {
-            // Close previous page
-            if (activeForm != null)
+            // Remove only the previous UserControl
+            if (activeControl != null)
             {
-                panelContent.Controls.Remove(activeForm);
-                activeForm.Close();
-                activeForm.Dispose();
-                activeForm = null;
+                mainPanel.Controls.Remove(activeControl);
+                activeControl.Dispose();
+                activeControl = null;
             }
 
-            // Hide dashboard
+            // Hide dashboard without removing it
             panelDashboard.Visible = false;
+            mainPanel.AutoScroll = false;
 
-            // Configure content panel
-            panelContent.AutoScroll = true;
+            activeControl = control;
 
-            // Preserve the original Designer dimensions
-            Size originalSize = childForm.Size;
+            // 1. Capture original design-time positions BEFORE Dock = Fill resizes it
+            var resizer = new ResponsiveLayoutHelper();
+            resizer.Attach(activeControl);
 
-            // Configure child form
-            activeForm = childForm;
+            // 2. Dock to fill mainPanel
+            activeControl.Dock = DockStyle.Fill;
 
-            childForm.TopLevel = false;
-            childForm.FormBorderStyle = FormBorderStyle.None;
-            childForm.StartPosition = FormStartPosition.Manual;
+            // Fix label text colors
+            ApplyPageTextColors(activeControl);
 
-            // IMPORTANT: Do not use Dock = Fill
-            childForm.Dock = DockStyle.None;
-
-            childForm.Location = new Point(0, 0);
-            childForm.Size = originalSize;
-
-            // Display page
-            panelContent.Controls.Add(childForm);
-
-            childForm.Show();
-            childForm.BringToFront();
+            // 3. Add to mainPanel and force initial scale to match current mainPanel size
+            mainPanel.Controls.Add(activeControl);
+            activeControl.BringToFront();
+            resizer.ResizeNow(activeControl);
         }
 
+        // ==========================================
+        // FIX LABEL COLORS
+        // ==========================================
+
+        private void ApplyPageTextColors(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                // Change label text to dark gray
+                if (control is Label)
+                {
+                    control.ForeColor = Color.FromArgb(45, 45, 45);
+                }
+
+                // Recursively check nested controls
+                if (control.HasChildren)
+                {
+                    ApplyPageTextColors(control);
+                }
+            }
+        }
+
+        // ==========================================
         // SHOW DASHBOARD
+        // ==========================================
+
         private void ShowDashboard()
         {
-            if (activeForm != null)
+            // Remove currently displayed UserControl
+            if (activeControl != null)
             {
-                panelContent.Controls.Remove(activeForm);
-                activeForm.Close();
-                activeForm.Dispose();
-                activeForm = null;
+                mainPanel.Controls.Remove(activeControl);
+                activeControl.Dispose();
+                activeControl = null;
             }
 
+            // Make sure dashboard is still inside mainPanel
+            if (!mainPanel.Controls.Contains(panelDashboard))
+            {
+                mainPanel.Controls.Add(panelDashboard);
+            }
+
+            // Restore dashboard
+            panelDashboard.Dock = DockStyle.Fill;
             panelDashboard.Visible = true;
             panelDashboard.BringToFront();
 
+            // Refresh dashboard information
             LoadDashboardStatistics();
             LoadVehicleAvailability();
             LoadRecentRentals();
         }
 
+        // ==========================================
         // DASHBOARD BUTTON
+        // ==========================================
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             ShowDashboard();
         }
 
+        // ==========================================
         // VEHICLES BUTTON
+        // ==========================================
+
         private void btnVehicles_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new VehiclesControl());
+            LoadControl(new VehicleControl());
         }
 
+        // ==========================================
         // CUSTOMERS BUTTON
+        // ==========================================
+
         private void btnCustomers_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new CustomerControl());
+            LoadControl(new CustomerControl());
         }
 
+        // ==========================================
         // RENTALS BUTTON
+        // ==========================================
+
         private void btnRentals_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new RentalControl());
+            LoadControl(new RentalControl3());
         }
 
+        // ==========================================
         // SETTINGS BUTTON
+        // ==========================================
+
         private void btnSettings_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new SettingsControl());
+            LoadControl(new SettingControl3());
         }
 
+        // ==========================================
         // EXIT BUTTON
+        // ==========================================
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -336,7 +387,10 @@ namespace VehicleRentalSystemFinal
             dgv.CurrentCell = null;
         }
 
+        // ==========================================
         // EXISTING EVENT
+        // ==========================================
+
         private void lblDsaLogsTitle_Click(object sender, EventArgs e)
         {
 
