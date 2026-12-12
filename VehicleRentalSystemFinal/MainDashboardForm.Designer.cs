@@ -39,7 +39,7 @@
             this.btnSettings = new System.Windows.Forms.Button();
             this.btnExit = new System.Windows.Forms.Button();
             this.pnlSidebar = new Guna.UI2.WinForms.Guna2Panel();
-            this.panelContent = new Guna.UI2.WinForms.Guna2Panel();
+            this.mainPanel = new Guna.UI2.WinForms.Guna2Panel();
             this.panelDashboard = new System.Windows.Forms.Panel();
             this.dgvRecentRentals = new System.Windows.Forms.DataGridView();
             this.label3 = new System.Windows.Forms.Label();
@@ -59,7 +59,7 @@
             this.lblTitleStatVehicles = new System.Windows.Forms.Label();
             this.pnlTop.SuspendLayout();
             this.pnlSidebar.SuspendLayout();
-            this.panelContent.SuspendLayout();
+            this.mainPanel.SuspendLayout();
             this.panelDashboard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentRentals)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVehicleAvailability)).BeginInit();
@@ -201,15 +201,15 @@
             this.pnlSidebar.Size = new System.Drawing.Size(210, 693);
             this.pnlSidebar.TabIndex = 1;
             // 
-            // panelContent
+            // mainPanel
             // 
-            this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.panelContent.Controls.Add(this.panelDashboard);
-            this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelContent.Location = new System.Drawing.Point(210, 55);
-            this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(1160, 693);
-            this.panelContent.TabIndex = 2;
+            this.mainPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.mainPanel.Controls.Add(this.panelDashboard);
+            this.mainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mainPanel.Location = new System.Drawing.Point(210, 55);
+            this.mainPanel.Name = "mainPanel";
+            this.mainPanel.Size = new System.Drawing.Size(1160, 693);
+            this.mainPanel.TabIndex = 2;
             // 
             // panelDashboard
             // 
@@ -406,7 +406,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1370, 748);
-            this.Controls.Add(this.panelContent);
+            this.Controls.Add(this.mainPanel);
             this.Controls.Add(this.pnlSidebar);
             this.Controls.Add(this.pnlTop);
             this.Font = new System.Drawing.Font("Segoe UI", 12.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -418,7 +418,7 @@
             this.pnlTop.ResumeLayout(false);
             this.pnlTop.PerformLayout();
             this.pnlSidebar.ResumeLayout(false);
-            this.panelContent.ResumeLayout(false);
+            this.mainPanel.ResumeLayout(false);
             this.panelDashboard.ResumeLayout(false);
             this.panelDashboard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRecentRentals)).EndInit();
@@ -448,7 +448,7 @@
         private System.Windows.Forms.Button btnSettings;
         private System.Windows.Forms.Button btnExit;
         private Guna.UI2.WinForms.Guna2Panel pnlSidebar;
-        private Guna.UI2.WinForms.Guna2Panel panelContent;
+        private Guna.UI2.WinForms.Guna2Panel mainPanel;
         private System.Windows.Forms.Panel panelDashboard;
         private System.Windows.Forms.DataGridView dgvRecentRentals;
         private System.Windows.Forms.Label label3;
