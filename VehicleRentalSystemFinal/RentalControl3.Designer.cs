@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
             this.pnlActiveRentals = new Guna.UI2.WinForms.Guna2Panel();
             this.dgvRentals = new System.Windows.Forms.DataGridView();
             this.guna2Panel4 = new Guna.UI2.WinForms.Guna2Panel();
@@ -45,8 +44,6 @@
             this.lblSelectVehicle = new System.Windows.Forms.Label();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
             this.lblNewRentalTitle = new System.Windows.Forms.Label();
-            this.lblRentalTabTitle = new System.Windows.Forms.Label();
-            this.panel1.SuspendLayout();
             this.pnlActiveRentals.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRentals)).BeginInit();
             this.guna2Panel4.SuspendLayout();
@@ -55,27 +52,16 @@
             this.guna2Panel3.SuspendLayout();
             this.SuspendLayout();
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.pnlActiveRentals);
-            this.panel1.Controls.Add(this.pnlNewRental);
-            this.panel1.Controls.Add(this.lblRentalTabTitle);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1369, 643);
-            this.panel1.TabIndex = 0;
-            // 
             // pnlActiveRentals
             // 
             this.pnlActiveRentals.BackColor = System.Drawing.Color.White;
             this.pnlActiveRentals.Controls.Add(this.dgvRentals);
             this.pnlActiveRentals.Controls.Add(this.guna2Panel4);
-            this.pnlActiveRentals.Location = new System.Drawing.Point(491, 26);
+            this.pnlActiveRentals.Location = new System.Drawing.Point(511, 53);
             this.pnlActiveRentals.Margin = new System.Windows.Forms.Padding(4);
             this.pnlActiveRentals.Name = "pnlActiveRentals";
             this.pnlActiveRentals.Size = new System.Drawing.Size(807, 640);
-            this.pnlActiveRentals.TabIndex = 5;
+            this.pnlActiveRentals.TabIndex = 7;
             // 
             // dgvRentals
             // 
@@ -124,11 +110,11 @@
             this.pnlNewRental.Controls.Add(this.lblSelectCustomer);
             this.pnlNewRental.Controls.Add(this.lblSelectVehicle);
             this.pnlNewRental.Controls.Add(this.guna2Panel3);
-            this.pnlNewRental.Location = new System.Drawing.Point(75, 26);
+            this.pnlNewRental.Location = new System.Drawing.Point(95, 53);
             this.pnlNewRental.Margin = new System.Windows.Forms.Padding(4);
             this.pnlNewRental.Name = "pnlNewRental";
             this.pnlNewRental.Size = new System.Drawing.Size(387, 640);
-            this.pnlNewRental.TabIndex = 4;
+            this.pnlNewRental.TabIndex = 6;
             // 
             // btnReturnVehicle
             // 
@@ -136,10 +122,10 @@
             this.btnReturnVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReturnVehicle.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReturnVehicle.ForeColor = System.Drawing.Color.White;
-            this.btnReturnVehicle.Location = new System.Drawing.Point(0, 538);
+            this.btnReturnVehicle.Location = new System.Drawing.Point(25, 487);
             this.btnReturnVehicle.Margin = new System.Windows.Forms.Padding(4);
             this.btnReturnVehicle.Name = "btnReturnVehicle";
-            this.btnReturnVehicle.Size = new System.Drawing.Size(387, 74);
+            this.btnReturnVehicle.Size = new System.Drawing.Size(333, 55);
             this.btnReturnVehicle.TabIndex = 9;
             this.btnReturnVehicle.Text = "Return Vehicle";
             this.btnReturnVehicle.UseVisualStyleBackColor = false;
@@ -150,10 +136,10 @@
             this.btnConfirmRental.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnConfirmRental.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnConfirmRental.ForeColor = System.Drawing.Color.White;
-            this.btnConfirmRental.Location = new System.Drawing.Point(0, 457);
+            this.btnConfirmRental.Location = new System.Drawing.Point(25, 434);
             this.btnConfirmRental.Margin = new System.Windows.Forms.Padding(4);
             this.btnConfirmRental.Name = "btnConfirmRental";
-            this.btnConfirmRental.Size = new System.Drawing.Size(387, 74);
+            this.btnConfirmRental.Size = new System.Drawing.Size(332, 53);
             this.btnConfirmRental.TabIndex = 8;
             this.btnConfirmRental.Text = "Confirm Rental";
             this.btnConfirmRental.UseVisualStyleBackColor = false;
@@ -161,11 +147,11 @@
             // lblTotalAmount
             // 
             this.lblTotalAmount.AutoSize = true;
-            this.lblTotalAmount.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalAmount.Location = new System.Drawing.Point(16, 384);
+            this.lblTotalAmount.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalAmount.Location = new System.Drawing.Point(18, 372);
             this.lblTotalAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTotalAmount.Name = "lblTotalAmount";
-            this.lblTotalAmount.Size = new System.Drawing.Size(186, 46);
+            this.lblTotalAmount.Size = new System.Drawing.Size(153, 38);
             this.lblTotalAmount.TabIndex = 7;
             this.lblTotalAmount.Text = "Total: 0.00";
             // 
@@ -281,26 +267,14 @@
             this.lblNewRentalTitle.TabIndex = 0;
             this.lblNewRentalTitle.Text = "New Rental Transaction";
             // 
-            // lblRentalTabTitle
-            // 
-            this.lblRentalTabTitle.AutoSize = true;
-            this.lblRentalTabTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRentalTabTitle.Location = new System.Drawing.Point(70, -23);
-            this.lblRentalTabTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblRentalTabTitle.Name = "lblRentalTabTitle";
-            this.lblRentalTabTitle.Size = new System.Drawing.Size(251, 28);
-            this.lblRentalTabTitle.TabIndex = 3;
-            this.lblRentalTabTitle.Text = "TAB: RENTALS & BOOKING";
-            // 
             // RentalControl3
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pnlActiveRentals);
+            this.Controls.Add(this.pnlNewRental);
             this.Name = "RentalControl3";
-            this.Size = new System.Drawing.Size(1369, 643);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.Size = new System.Drawing.Size(1547, 843);
             this.pnlActiveRentals.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvRentals)).EndInit();
             this.guna2Panel4.ResumeLayout(false);
@@ -316,7 +290,6 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
         private Guna.UI2.WinForms.Guna2Panel pnlActiveRentals;
         private System.Windows.Forms.DataGridView dgvRentals;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel4;
@@ -333,6 +306,5 @@
         private System.Windows.Forms.Label lblSelectVehicle;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel3;
         private System.Windows.Forms.Label lblNewRentalTitle;
-        private System.Windows.Forms.Label lblRentalTabTitle;
     }
 }

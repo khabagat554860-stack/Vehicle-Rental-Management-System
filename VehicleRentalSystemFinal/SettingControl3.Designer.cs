@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
             this.pnlUserSecurity = new Guna.UI2.WinForms.Guna2Panel();
             this.btnUpdatePassword = new System.Windows.Forms.Button();
             this.txtConfirmNewPass = new Guna.UI2.WinForms.Guna2TextBox();
@@ -39,19 +38,9 @@
             this.lblCurrentUser = new System.Windows.Forms.Label();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
             this.lblUserSecurityTitle = new System.Windows.Forms.Label();
-            this.panel1.SuspendLayout();
             this.pnlUserSecurity.SuspendLayout();
             this.guna2Panel3.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.pnlUserSecurity);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1381, 599);
-            this.panel1.TabIndex = 0;
             // 
             // pnlUserSecurity
             // 
@@ -64,11 +53,11 @@
             this.pnlUserSecurity.Controls.Add(this.lblNewPassword);
             this.pnlUserSecurity.Controls.Add(this.lblCurrentUser);
             this.pnlUserSecurity.Controls.Add(this.guna2Panel3);
-            this.pnlUserSecurity.Location = new System.Drawing.Point(492, 56);
+            this.pnlUserSecurity.Location = new System.Drawing.Point(503, 99);
             this.pnlUserSecurity.Margin = new System.Windows.Forms.Padding(4);
             this.pnlUserSecurity.Name = "pnlUserSecurity";
             this.pnlUserSecurity.Size = new System.Drawing.Size(394, 493);
-            this.pnlUserSecurity.TabIndex = 3;
+            this.pnlUserSecurity.TabIndex = 4;
             // 
             // btnUpdatePassword
             // 
@@ -198,10 +187,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pnlUserSecurity);
             this.Name = "SettingControl3";
-            this.Size = new System.Drawing.Size(1381, 599);
-            this.panel1.ResumeLayout(false);
+            this.Size = new System.Drawing.Size(1547, 843);
             this.pnlUserSecurity.ResumeLayout(false);
             this.pnlUserSecurity.PerformLayout();
             this.guna2Panel3.ResumeLayout(false);
@@ -212,7 +200,6 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
         private Guna.UI2.WinForms.Guna2Panel pnlUserSecurity;
         private System.Windows.Forms.Button btnUpdatePassword;
         private Guna.UI2.WinForms.Guna2TextBox txtConfirmNewPass;
