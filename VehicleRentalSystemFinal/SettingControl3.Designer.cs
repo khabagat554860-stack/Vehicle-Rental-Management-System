@@ -54,7 +54,7 @@
             this.pnlUserSecurity.Controls.Add(this.lblNewPassword);
             this.pnlUserSecurity.Controls.Add(this.lblCurrentUser);
             this.pnlUserSecurity.Controls.Add(this.guna2Panel3);
-            this.pnlUserSecurity.Location = new System.Drawing.Point(345, 68);
+            this.pnlUserSecurity.Location = new System.Drawing.Point(361, 113);
             this.pnlUserSecurity.Name = "pnlUserSecurity";
             this.pnlUserSecurity.Size = new System.Drawing.Size(380, 418);
             this.pnlUserSecurity.TabIndex = 4;
@@ -121,7 +121,7 @@
             this.txtCurrentUser.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtCurrentUser.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtCurrentUser.Location = new System.Drawing.Point(20, 98);
-            this.txtCurrentUser.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtCurrentUser.Margin = new System.Windows.Forms.Padding(4);
             this.txtCurrentUser.Name = "txtCurrentUser";
             this.txtCurrentUser.PlaceholderText = "";
             this.txtCurrentUser.SelectedText = "";
@@ -194,7 +194,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.lblSettingTitle);
             this.Controls.Add(this.pnlUserSecurity);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "SettingControl3";
             this.Size = new System.Drawing.Size(1160, 685);
             this.pnlUserSecurity.ResumeLayout(false);

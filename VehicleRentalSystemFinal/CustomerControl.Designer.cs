@@ -301,11 +301,11 @@
             // 
             this.lblCustSearch.AutoSize = true;
             this.lblCustSearch.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCustSearch.Location = new System.Drawing.Point(17, 68);
+            this.lblCustSearch.Location = new System.Drawing.Point(68, 68);
             this.lblCustSearch.Name = "lblCustSearch";
-            this.lblCustSearch.Size = new System.Drawing.Size(106, 17);
+            this.lblCustSearch.Size = new System.Drawing.Size(46, 17);
             this.lblCustSearch.TabIndex = 2;
-            this.lblCustSearch.Text = "Search ID/Name:";
+            this.lblCustSearch.Text = "Name:";
             // 
             // txtSearch
             // 
@@ -353,7 +353,7 @@
             // 
             this.dgvCustomers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCustomers.Location = new System.Drawing.Point(20, 143);
-            this.dgvCustomers.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvCustomers.Margin = new System.Windows.Forms.Padding(2);
             this.dgvCustomers.Name = "dgvCustomers";
             this.dgvCustomers.RowHeadersWidth = 51;
             this.dgvCustomers.RowTemplate.Height = 24;
