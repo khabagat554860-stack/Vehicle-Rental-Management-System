@@ -123,5 +123,49 @@ namespace VehicleRentalSystemFinal.Services
                     a.Email == email.Trim());
             }
         }
+
+        public void ChangePassword(
+            int adminId,
+            string currentPassword,
+            string newPassword)
+        {
+            if (adminId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(adminId));
+
+            if (string.IsNullOrEmpty(currentPassword))
+                throw new ArgumentException(
+                    "Enter your current password.",
+                    nameof(currentPassword));
+
+            if (string.IsNullOrWhiteSpace(newPassword) ||
+                newPassword.Length < 8)
+                throw new ArgumentException(
+                    "The new password must be at least 8 characters long.",
+                    nameof(newPassword));
+
+            if (string.Equals(
+                currentPassword,
+                newPassword,
+                StringComparison.Ordinal))
+                throw new ArgumentException(
+                    "The new password must be different from the current password.",
+                    nameof(newPassword));
+
+            using (var db = new ApplicationDbContext())
+            {
+                var admin = db.Admins.Find(adminId);
+
+                if (admin == null)
+                    throw new InvalidOperationException(
+                        "The administrator account could not be found.");
+
+                if (!VerifyPassword(currentPassword, admin.Password))
+                    throw new InvalidOperationException(
+                        "The current password is incorrect.");
+
+                admin.Password = HashPassword(newPassword);
+                db.SaveChanges();
+            }
+        }
     }
 }

@@ -44,7 +44,7 @@ namespace VehicleRentalSystemFinal
                 }
             }
 
-            // OPEN LOGIN FORM
+            // Require authentication before opening the dashboard.
             Application.Run(new LoginForm());
         }
     }

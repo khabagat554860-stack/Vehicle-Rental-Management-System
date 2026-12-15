@@ -117,7 +117,9 @@ On startup, the application creates a default administrator record if it does no
 | Email | eren@gmail.com |
 | Password | Eren123! |
 
-> The current `Program.cs` entry point opens `MainDashboardForm` directly. The password should be changed before deploying the application outside a development environment.
+> The application opens the login form and passes the authenticated administrator identity to the dashboard. Change the default password before deploying the application outside a development environment.
+
+To update the administrator password, open **Settings**, enter the current password, then enter and confirm a new password of at least eight characters. The application verifies the current password and saves the new password using the existing PBKDF2 password-hashing service.
 
 ## Usage
 

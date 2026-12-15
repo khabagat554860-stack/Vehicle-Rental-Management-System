@@ -55,7 +55,8 @@ namespace VehicleRentalSystemFinal
                     );
 
                     // Open Main Dashboard
-                    MainDashboardForm dashboard = new MainDashboardForm();
+                    MainDashboardForm dashboard =
+                        new MainDashboardForm(admin.AdminId);
 
                     dashboard.FormClosed += (s, args) => this.Close();
 

@@ -9,6 +9,7 @@ namespace VehicleRentalSystemFinal
 {
     public partial class MainDashboardForm : Form
     {
+        private readonly int _adminId;
         private RentalService rentalService = new RentalService();
 
         // Track the currently displayed UserControl
@@ -16,8 +17,14 @@ namespace VehicleRentalSystemFinal
         private Button activeNavButton = null;
 
         public MainDashboardForm()
+            : this(0)
+        {
+        }
+
+        public MainDashboardForm(int adminId)
         {
             InitializeComponent();
+            _adminId = adminId;
             this.MinimumSize = new Size(950, 620);
             this.DoubleBuffered = true;
 
@@ -233,7 +240,7 @@ namespace VehicleRentalSystemFinal
         private void btnSettings_Click(object sender, EventArgs e)
         {
             SetActiveNavButton(btnSettings);
-            LoadControl(new SettingControl3());
+            LoadControl(new SettingControl3(_adminId));
         }
 
         private void btnExit_Click(object sender, EventArgs e)
