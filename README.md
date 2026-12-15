@@ -1,218 +1,168 @@
-# Vehicle Rental System
+# Vehicle Rental Management System
 
-## 1. Project Overview
+A Windows Forms desktop application for managing vehicles, customers, rental transactions, payments, and basic operational reports.
 
-The Vehicle Rental System is a C# Windows desktop application designed exclusively for administrators to manage vehicle rental operations.
+## Features
 
-The application uses Entity Framework Code First for database management and SQL Server for data storage.
+- **Dashboard** with total vehicles, active rentals, and revenue summaries
+- **Vehicle management** for adding, updating, searching, sorting, and deleting vehicles
+- **Customer management** for customer records and driver license information
+- **Rental management** for creating rentals and returning vehicles
+- **Payment management** for recording rental payments
+- **Reports** for viewing rental activity and system data
+- **Responsive layout** that adapts the controls as the dashboard is resized
 
-## 2. Technologies and Requirements
+## Technology
 
-| Technology | Version / Type |
+| Item | Details |
 |---|---|
-| Visual Studio | Visual Studio 2022 |
-| C# | C# |
-| .NET Framework | 4.8 |
-| Database | SQL Server |
-| ORM | Entity Framework |
-| Package Manager | NuGet |
-| Database Approach | Code First |
+| Application | C# Windows Forms |
+| Framework | .NET Framework 4.8 |
+| IDE | Visual Studio 2022 |
+| Database | Microsoft SQL Server / SQL Server LocalDB |
+| ORM | Entity Framework 6.5.1 |
+| UI library | Guna.UI2 WinForms 2.0.5.1 |
+| Solution format | `.slnx` |
 
-## 3. Project Setup
+## Project Structure
 
-### Step 1: Create the Project
-
-1. Open Visual Studio.
-2. Select **Create a new project**.
-3. Choose **Windows Forms App (.NET Framework)**.
-4. Set the project name to `VehicleRentalSystemFinal`.
-5. Select **.NET Framework 4.8**.
-6. Click Create.
-
-### Step 2: Install Required NuGet Packages
-
-Open:
-
-**Tools → NuGet Package Manager → Package Manager Console**
-
-Install the following package:
-
-```powershell
-Install-Package EntityFramework
+```text
+Car Rental System/
+|-- VehicleRentalSystemFinal.slnx
+|-- VehicleRentalSystemFinal/
+|   |-- Data/              # EF database context and connection helper
+|   |-- Models/            # Admin, customer, vehicle, rental, and payment entities
+|   |-- Services/          # Business and data-access services
+|   |-- Migrations/        # Entity Framework 6 migrations
+|   |-- *Control.cs        # Dashboard management controls
+|   |-- *Form.cs           # Application forms
+|   |-- App.config         # Database and framework configuration
+|   `-- VehicleRentalSystemFinal.csproj
+|-- packages/              # Restored NuGet packages
+`-- README.md
 ```
 
-This package provides:
-- Entity Framework ORM.
-- Code First development.
-- Database migrations.
-- Database context functionality.
+## Prerequisites
 
-**Important:** This project uses .NET Framework 4.8 with Entity Framework 6. Do not install Entity Framework Core packages (`Microsoft.EntityFrameworkCore`) because they are intended for a different framework setup.
+- Windows 10 or Windows 11
+- Visual Studio 2022 with the **.NET desktop development** workload
+- .NET Framework 4.8 Developer Pack
+- SQL Server LocalDB
 
-### Step 3: Configure the Database Connection
+LocalDB is commonly installed with Visual Studio. It can also be verified from a terminal:
 
-Open `App.config` and add the following connection string inside the `<configuration>` element:
+```powershell
+sqllocaldb info
+```
+
+## Getting Started
+
+### 1. Clone or open the project
+
+```powershell
+git clone https://github.com/khabagat554860-stack/Vehicle-Rental-Management-System.git
+cd "Vehicle-Rental-Management-System"
+```
+
+Open `VehicleRentalSystemFinal.slnx` in Visual Studio.
+
+### 2. Restore packages
+
+Visual Studio normally restores NuGet packages automatically. To restore manually:
+
+```powershell
+nuget restore VehicleRentalSystemFinal.slnx
+```
+
+If `nuget.exe` is not available, use **Build > Restore NuGet Packages** or **Right-click the solution > Restore NuGet Packages**.
+
+### 3. Configure SQL Server LocalDB
+
+The default connection in `VehicleRentalSystemFinal/App.config` is:
 
 ```xml
-<connectionStrings>
-    <add name="DefaultConnection"
-         connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=VehicleRentalDB;Integrated Security=True"
-         providerName="System.Data.SqlClient" />
-</connectionStrings>
+<add name="VehicleRentalDB"
+     connectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=VehicleRentalDB;Integrated Security=True"
+     providerName="System.Data.SqlClient" />
 ```
 
-Replace `YOUR_SERVER_NAME` with your SQL Server instance name.
+Keep this setting for the default LocalDB setup. Change `Data Source` if the application must use another SQL Server instance.
 
-Example:
+### 4. Create or update the database
 
-```text
-Data Source=.;Initial Catalog=VehicleRentalDB;Integrated Security=True
-```
-
-### Step 4: Create the Database Context
-
-Create a folder named `Data`.
-
-Inside it, create `ApplicationDbContext.cs`:
-
-```csharp
-using System.Data.Entity;
-using VehicleRentalSystemFinal.Models;
-
-namespace VehicleRentalSystemFinal.Data
-{
-    public class ApplicationDbContext : DbContext
-    {
-        public ApplicationDbContext()
-            : base("DefaultConnection")
-        {
-        }
-
-        public DbSet<Admin> Admins { get; set; }
-    }
-}
-```
-
-### Step 5: Create the Admin Model
-
-Create a folder named `Models`.
-
-Inside it, create `Admin.cs`:
-
-```csharp
-namespace VehicleRentalSystemFinal.Models
-{
-    public class Admin
-    {
-        public int AdminId { get; set; }
-        public string Username { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
-    }
-}
-```
-
-### Step 6: Enable Database Migrations
-
-In Package Manager Console, run:
-
-```powershell
-Enable-Migrations
-```
-
-Create the initial migration:
-
-```powershell
-Add-Migration InitialCreate
-```
-
-Apply the migration to the database:
+Open **Tools > NuGet Package Manager > Package Manager Console**, set **Default project** to `VehicleRentalSystemFinal`, and run:
 
 ```powershell
 Update-Database
 ```
 
-### Step 7: Verify Database
+This applies the migrations in the `Migrations` folder and creates `VehicleRentalDB`.
 
-Open SQL Server Management Studio (SSMS).
+For a new migration after changing an entity model:
 
-1. Connect to your SQL Server instance.
-2. Find the `VehicleRentalDB` database.
-3. Expand Tables.
-4. Verify that the `Admins` table exists.
+```powershell
+Add-Migration YourMigrationName
+Update-Database
+```
 
-## 4. Database Migration Commands
+### 5. Build and run
 
-Use these commands whenever database models change.
+Set `VehicleRentalSystemFinal` as the startup project, then press **F5** or use **Start**.
 
-| Command | Purpose |
+On startup, the application creates a default administrator record if it does not already exist:
+
+| Field | Value |
 |---|---|
-| `Add-Migration MigrationName` | Creates a migration |
-| `Update-Database` | Applies migrations |
-| `Get-Migrations` | Lists existing migrations |
-| `Update-Database -Verbose` | Displays detailed migration execution |
+| Username | Eren Yeager |
+| Email | eren@gmail.com |
+| Password | Eren123! |
 
-Example:
+> The current `Program.cs` entry point opens `MainDashboardForm` directly. The password should be changed before deploying the application outside a development environment.
+
+## Usage
+
+1. Use the sidebar to open **Dashboard**, **Vehicles**, **Customers**, **Rentals**, or **Settings**.
+2. Add a vehicle and customer before creating a rental.
+3. Select a customer and vehicle, enter the rental period, and confirm the rental.
+4. Use the rental view to process vehicle returns.
+5. Record payments and review dashboard/report information.
+
+## Database Models
+
+- `Admin`: administrator account
+- `Vehicle`: vehicle code, brand, model, plate number, daily rate, and status
+- `Customer`: customer code, contact information, address, and driver license
+- `Rental`: customer and vehicle references, dates, total amount, and status
+- `Payment`: rental payment amount, date, method, and status
+
+## Troubleshooting
+
+### LocalDB cannot be found
+
+Start or create the LocalDB instance:
 
 ```powershell
-Add-Migration RenameAdminFullNameToUsername
-Update-Database
+sqllocaldb create MSSQLLocalDB
+sqllocaldb start MSSQLLocalDB
 ```
 
-Review generated migrations before applying them, especially when renaming columns, to preserve existing data.
+### Database update fails
 
-## 5. Current Project Structure
+- Confirm SQL Server LocalDB is running.
+- Confirm the `Default project` in Package Manager Console is `VehicleRentalSystemFinal`.
+- Review the connection string in `App.config`.
+- Rebuild the solution before running `Update-Database`.
 
-```text
-VehicleRentalSystemFinal/
-│
-├── Models/
-│   └── Admin.cs
-│
-├── Data/
-│   └── ApplicationDbContext.cs
-│
-├── Services/
-│   └── LoginService.cs
-│
-├── Migrations/
-│
-├── App.config
-│
-├── Properties/
-│
-└── README.md
+### NuGet packages are missing
+
+Restore packages from Visual Studio or the Package Manager Console:
+
+```powershell
+Update-Package -Reinstall
 ```
 
-## 6. Planned System Features
+If restore is unavailable, use the package URLs listed in `packages.config` or restore through Visual Studio.
 
-- Administrator Login
-- Dashboard
-- Customer Management (CRUD)
-- Vehicle Management (CRUD)
-- Rental Management (CRUD)
-- Rental History
-- Reports
+## License
 
-## 7. Current Development Progress
-
-- [x] Create Windows Forms project.
-- [x] Configure .NET Framework 4.8.
-- [x] Install Entity Framework.
-- [x] Configure database connection.
-- [x] Create Admin model.
-- [x] Scaffold initial database migration.
-- [ ] Complete Admin model migration update.
-- [ ] Implement Login Service.
-- [ ] Implement CRUD operations.
-- [ ] Complete dashboard and management forms.
-
-## 8. Important Notes
-
-- The system is exclusively for administrators.
-- Customers do not register or log in.
-- Customer records are managed by administrators.
-- Use Entity Framework 6 rather than Entity Framework Core.
-- Always build the project successfully before creating migrations.
-- Avoid storing plain-text passwords. Use secure password hashing for authentication.
-
+No license has been specified for this project. Add a license before distributing or publishing the application.
