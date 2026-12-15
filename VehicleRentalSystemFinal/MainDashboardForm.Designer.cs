@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainDashboardForm));
             this.label1 = new System.Windows.Forms.Label();
-            this.lblDbStatus = new System.Windows.Forms.Label();
             this.pnlTop = new Guna.UI2.WinForms.Guna2Panel();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.btnCustomers = new System.Windows.Forms.Button();
@@ -77,27 +76,13 @@
             this.label1.Location = new System.Drawing.Point(24, 20);
             this.label1.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(441, 30);
+            this.label1.Size = new System.Drawing.Size(342, 23);
             this.label1.TabIndex = 0;
             this.label1.Text = "VEHICLE RENTAL MANAGEMENT SYSTEM";
-            // 
-            // lblDbStatus
-            // 
-            this.lblDbStatus.AutoSize = true;
-            this.lblDbStatus.BackColor = System.Drawing.Color.White;
-            this.lblDbStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDbStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(197)))), ((int)(((byte)(94)))));
-            this.lblDbStatus.Location = new System.Drawing.Point(1190, 26);
-            this.lblDbStatus.Name = "lblDbStatus";
-            this.lblDbStatus.Padding = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.lblDbStatus.Size = new System.Drawing.Size(179, 20);
-            this.lblDbStatus.TabIndex = 1;
-            this.lblDbStatus.Text = "● Status: DB Connected";
             // 
             // pnlTop
             // 
             this.pnlTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.pnlTop.Controls.Add(this.lblDbStatus);
             this.pnlTop.Controls.Add(this.label1);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTop.Location = new System.Drawing.Point(0, 0);
@@ -220,10 +205,11 @@
             this.panelDashboard.Controls.Add(this.pnlStatRevenue);
             this.panelDashboard.Controls.Add(this.pnlStatActiveRentals);
             this.panelDashboard.Controls.Add(this.pnlStatVehicles);
-            this.panelDashboard.Location = new System.Drawing.Point(19, 18);
+            this.panelDashboard.Location = new System.Drawing.Point(20, 8);
             this.panelDashboard.Name = "panelDashboard";
-            this.panelDashboard.Size = new System.Drawing.Size(1129, 663);
+            this.panelDashboard.Size = new System.Drawing.Size(1149, 693);
             this.panelDashboard.TabIndex = 0;
+            this.panelDashboard.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDashboard_Paint);
             // 
             // dgvRecentRentals
             // 
@@ -232,7 +218,7 @@
             this.dgvRecentRentals.Name = "dgvRecentRentals";
             this.dgvRecentRentals.RowHeadersWidth = 51;
             this.dgvRecentRentals.RowTemplate.Height = 24;
-            this.dgvRecentRentals.Size = new System.Drawing.Size(740, 394);
+            this.dgvRecentRentals.Size = new System.Drawing.Size(740, 393);
             this.dgvRecentRentals.TabIndex = 13;
             // 
             // label3
@@ -241,7 +227,7 @@
             this.label3.ForeColor = System.Drawing.Color.Black;
             this.label3.Location = new System.Drawing.Point(379, 194);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(164, 30);
+            this.label3.Size = new System.Drawing.Size(127, 23);
             this.label3.TabIndex = 12;
             this.label3.Text = "Recent Rentals";
             // 
@@ -252,7 +238,7 @@
             this.dgvVehicleAvailability.Name = "dgvVehicleAvailability";
             this.dgvVehicleAvailability.RowHeadersWidth = 51;
             this.dgvVehicleAvailability.RowTemplate.Height = 24;
-            this.dgvVehicleAvailability.Size = new System.Drawing.Size(355, 394);
+            this.dgvVehicleAvailability.Size = new System.Drawing.Size(355, 393);
             this.dgvVehicleAvailability.TabIndex = 11;
             // 
             // label2
@@ -261,7 +247,7 @@
             this.label2.ForeColor = System.Drawing.Color.Black;
             this.label2.Location = new System.Drawing.Point(4, 194);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(209, 30);
+            this.label2.Size = new System.Drawing.Size(162, 23);
             this.label2.TabIndex = 10;
             this.label2.Text = "Vehicle Availability";
             // 
@@ -295,7 +281,7 @@
             this.lblTotalRevenue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(39)))), ((int)(((byte)(46)))));
             this.lblTotalRevenue.Location = new System.Drawing.Point(18, 56);
             this.lblTotalRevenue.Name = "lblTotalRevenue";
-            this.lblTotalRevenue.Size = new System.Drawing.Size(119, 50);
+            this.lblTotalRevenue.Size = new System.Drawing.Size(95, 40);
             this.lblTotalRevenue.TabIndex = 1;
             this.lblTotalRevenue.Text = "₱0.00";
             // 
@@ -306,7 +292,7 @@
             this.lblTitleStatRevenue.ForeColor = System.Drawing.Color.DimGray;
             this.lblTitleStatRevenue.Location = new System.Drawing.Point(20, 18);
             this.lblTitleStatRevenue.Name = "lblTitleStatRevenue";
-            this.lblTitleStatRevenue.Size = new System.Drawing.Size(198, 37);
+            this.lblTitleStatRevenue.Size = new System.Drawing.Size(150, 30);
             this.lblTitleStatRevenue.TabIndex = 0;
             this.lblTitleStatRevenue.Text = "Total Revenue";
             // 
@@ -340,7 +326,7 @@
             this.lblActiveRentals.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(39)))), ((int)(((byte)(46)))));
             this.lblActiveRentals.Location = new System.Drawing.Point(18, 56);
             this.lblActiveRentals.Name = "lblActiveRentals";
-            this.lblActiveRentals.Size = new System.Drawing.Size(43, 50);
+            this.lblActiveRentals.Size = new System.Drawing.Size(34, 40);
             this.lblActiveRentals.TabIndex = 1;
             this.lblActiveRentals.Text = "0";
             // 
@@ -351,7 +337,7 @@
             this.lblTitleStatActiveRentals.ForeColor = System.Drawing.Color.DimGray;
             this.lblTitleStatActiveRentals.Location = new System.Drawing.Point(20, 18);
             this.lblTitleStatActiveRentals.Name = "lblTitleStatActiveRentals";
-            this.lblTitleStatActiveRentals.Size = new System.Drawing.Size(199, 37);
+            this.lblTitleStatActiveRentals.Size = new System.Drawing.Size(151, 30);
             this.lblTitleStatActiveRentals.TabIndex = 0;
             this.lblTitleStatActiveRentals.Text = "Active Rentals";
             // 
@@ -385,7 +371,7 @@
             this.lblTotalVehicles.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(39)))), ((int)(((byte)(46)))));
             this.lblTotalVehicles.Location = new System.Drawing.Point(18, 56);
             this.lblTotalVehicles.Name = "lblTotalVehicles";
-            this.lblTotalVehicles.Size = new System.Drawing.Size(43, 50);
+            this.lblTotalVehicles.Size = new System.Drawing.Size(34, 40);
             this.lblTotalVehicles.TabIndex = 1;
             this.lblTotalVehicles.Text = "0";
             // 
@@ -396,13 +382,13 @@
             this.lblTitleStatVehicles.ForeColor = System.Drawing.Color.DimGray;
             this.lblTitleStatVehicles.Location = new System.Drawing.Point(20, 18);
             this.lblTitleStatVehicles.Name = "lblTitleStatVehicles";
-            this.lblTitleStatVehicles.Size = new System.Drawing.Size(192, 37);
+            this.lblTitleStatVehicles.Size = new System.Drawing.Size(146, 30);
             this.lblTitleStatVehicles.TabIndex = 0;
             this.lblTitleStatVehicles.Text = "Total Vehicles";
             // 
             // MainDashboardForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 30F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.ClientSize = new System.Drawing.Size(1370, 748);
@@ -439,7 +425,6 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label lblDbStatus;
         private Guna.UI2.WinForms.Guna2Panel pnlTop;
         private System.Windows.Forms.Button btnDashboard;
         private System.Windows.Forms.Button btnCustomers;

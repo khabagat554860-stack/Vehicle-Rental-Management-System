@@ -496,5 +496,10 @@ namespace VehicleRentalSystemFinal
         {
 
         }
+
+        private void panelDashboard_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }
