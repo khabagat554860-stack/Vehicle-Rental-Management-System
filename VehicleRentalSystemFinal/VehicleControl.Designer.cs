@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.pnlVehicleInventory = new Guna.UI2.WinForms.Guna2Panel();
-            this.btnResetSearch = new System.Windows.Forms.Button();
             this.dgvVehicles = new System.Windows.Forms.DataGridView();
             this.lblSearchMetrics = new System.Windows.Forms.Label();
             this.btnSortDsa = new System.Windows.Forms.Button();
@@ -68,7 +67,6 @@
             // pnlVehicleInventory
             // 
             this.pnlVehicleInventory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(236)))), ((int)(((byte)(242)))));
-            this.pnlVehicleInventory.Controls.Add(this.btnResetSearch);
             this.pnlVehicleInventory.Controls.Add(this.dgvVehicles);
             this.pnlVehicleInventory.Controls.Add(this.lblSearchMetrics);
             this.pnlVehicleInventory.Controls.Add(this.btnSortDsa);
@@ -83,28 +81,15 @@
             this.pnlVehicleInventory.Size = new System.Drawing.Size(708, 560);
             this.pnlVehicleInventory.TabIndex = 10;
             // 
-            // btnResetSearch
-            // 
-            this.btnResetSearch.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(115)))), ((int)(((byte)(163)))));
-            this.btnResetSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnResetSearch.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnResetSearch.ForeColor = System.Drawing.Color.White;
-            this.btnResetSearch.Location = new System.Drawing.Point(237, 99);
-            this.btnResetSearch.Name = "btnResetSearch";
-            this.btnResetSearch.Size = new System.Drawing.Size(95, 30);
-            this.btnResetSearch.TabIndex = 9;
-            this.btnResetSearch.Text = "Reset";
-            this.btnResetSearch.UseVisualStyleBackColor = false;
-            // 
             // dgvVehicles
             // 
             this.dgvVehicles.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvVehicles.Location = new System.Drawing.Point(20, 160);
-            this.dgvVehicles.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvVehicles.Location = new System.Drawing.Point(20, 134);
+            this.dgvVehicles.Margin = new System.Windows.Forms.Padding(2);
             this.dgvVehicles.Name = "dgvVehicles";
             this.dgvVehicles.RowHeadersWidth = 51;
             this.dgvVehicles.RowTemplate.Height = 24;
-            this.dgvVehicles.Size = new System.Drawing.Size(664, 375);
+            this.dgvVehicles.Size = new System.Drawing.Size(664, 401);
             this.dgvVehicles.TabIndex = 8;
             // 
             // lblSearchMetrics
@@ -112,7 +97,7 @@
             this.lblSearchMetrics.AutoSize = true;
             this.lblSearchMetrics.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSearchMetrics.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblSearchMetrics.Location = new System.Drawing.Point(409, 124);
+            this.lblSearchMetrics.Location = new System.Drawing.Point(422, 107);
             this.lblSearchMetrics.Name = "lblSearchMetrics";
             this.lblSearchMetrics.Size = new System.Drawing.Size(225, 15);
             this.lblSearchMetrics.TabIndex = 7;
@@ -192,11 +177,11 @@
             // 
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(17, 68);
+            this.label9.Location = new System.Drawing.Point(37, 68);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(66, 17);
+            this.label9.Size = new System.Drawing.Size(46, 17);
             this.label9.TabIndex = 1;
-            this.label9.Text = "Search ID:";
+            this.label9.Text = "Name:";
             // 
             // guna2Panel2
             // 
@@ -477,7 +462,7 @@
             this.Controls.Add(this.pnlVehicleInventory);
             this.Controls.Add(this.pnlVehicleDetails);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "VehicleControl";
             this.Size = new System.Drawing.Size(1160, 685);
             this.pnlVehicleInventory.ResumeLayout(false);
@@ -497,7 +482,6 @@
         #endregion
 
         private Guna.UI2.WinForms.Guna2Panel pnlVehicleInventory;
-        private System.Windows.Forms.Button btnResetSearch;
         private System.Windows.Forms.DataGridView dgvVehicles;
         private System.Windows.Forms.Label lblSearchMetrics;
         private System.Windows.Forms.Button btnSortDsa;
