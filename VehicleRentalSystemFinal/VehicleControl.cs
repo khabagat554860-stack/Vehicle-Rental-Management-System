@@ -50,8 +50,7 @@ namespace VehicleRentalSystemFinal
             btnSortDsa.Click -= btnSortDsa_Click;
             btnSortDsa.Click += btnSortDsa_Click;
 
-            btnResetSearch.Click -= btnResetSearch_Click;
-            btnResetSearch.Click += btnResetSearch_Click;
+          
         }
 
         // MODERN UI POLISH
@@ -98,7 +97,7 @@ namespace VehicleRentalSystemFinal
             StyleButton(btnClear, Color.FromArgb(226, 232, 240), Color.FromArgb(51, 65, 85));
             StyleButton(btnSearch, Color.FromArgb(37, 99, 235), Color.White);
             StyleButton(btnSortDsa, Color.FromArgb(27, 38, 59), Color.White);
-            StyleButton(btnResetSearch, Color.FromArgb(226, 232, 240), Color.FromArgb(51, 65, 85));
+
         }
 
         private void BringLabelsToFront(Control parent)
